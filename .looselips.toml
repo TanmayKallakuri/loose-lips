@@ -1,0 +1,13 @@
+# loose-lips scans its own repo in CI. Test fixtures are fake leaks on
+# purpose, and the README shows example findings — allowlist accordingly.
+[looselips]
+# tests plant fake leaks on purpose; .session-state is local, gitignored tooling
+exclude = ["tests", ".session-state"]
+allow = [
+    # sample data shown in the README and docs/DESIGN.md
+    'dave@daveswork\.dev',
+    '(?i)users[\\/]+dave',
+    '(?i)home[\\/]+dave',
+    '(?i)users[\\/]+alice',
+    '8\.8\.8\.8',
+]
